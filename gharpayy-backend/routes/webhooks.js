@@ -15,11 +15,13 @@ async function assignAgent() {
 async function createLeadFromWebhook(payload) {
   const agent = await assignAgent()
 
+  const { _notes, ...leadData } = payload
+
   const { data: lead, error } = await supabase
     .from("leads")
     .insert({
-      ...payload,
-      status: "New Lead",
+      ...leadData,
+      status: leadData.status || "New Lead",
       assigned_agent_id: agent?.id || null,
       assigned_agent_name: agent?.name || "Unassigned",
       last_activity: new Date().toISOString(),
@@ -36,14 +38,12 @@ async function createLeadFromWebhook(payload) {
       .eq("id", agent.id)
   }
 
-  // Save notes if provided
-  if (payload._notes) {
-    await supabase.from("notes").insert({ lead_id: lead.id, text: payload._notes })
+  if (_notes) {
+    await supabase.from("notes").insert({ lead_id: lead.id, text: _notes })
   }
 
   return lead
 }
-
 // ─────────────────────────────────────────────
 // TALLY WEBHOOK
 // Tally sends: { data: { fields: [...] } }
