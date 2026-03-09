@@ -344,7 +344,7 @@ export default function Integrations({ onRefresh }) {
           <div>
             <p className="text-xs font-semibold text-amber-400">For production deployment</p>
             <p className={`text-xs mt-1 ${subtext}`}>
-              Replace <code className="text-amber-400">YOUR_BACKEND_URL</code> with your Railway deployment URL in each webhook config.
+              Replace <code className="text-amber-400">YOUR_BACKEND_URL</code> with your Render deployment URL in each webhook config.
               For Tally and Calendly, paste the endpoint URL in their respective webhook settings pages.
               For Google Forms, deploy the Apps Script and set a form submit trigger.
             </p>
